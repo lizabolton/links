@@ -1,22 +1,24 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-NZ">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Liza's Links Landing Page</title>
-    
-    <!-- Google Fonts Integration from your Distill system -->
+    <title>Liza's links | Liza Bolton</title>
+    <meta name="description" content="Slides and resources from talks by Liza Bolton, Waipapa Taumata Rau University of Auckland.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔗</text></svg>">
+
+    <!-- Google Fonts Integration from Distill system -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fira+Mono&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
-    
+
     <style>
         :root {
             /*-- Main font sizes from your system --*/
             --title-size:      42px;
             --body-size:       1.06rem;
             --code-size:       0.9rem;
-            
+
             /*-- Main brand colors --*/
             --title-color:     #000000;
             --header-color:    #611E65; /* Deep Royal Purple */
@@ -25,7 +27,7 @@
             --aside-color:     rgba(0, 0, 0, 0.6);
             --bg-color:        #fffcfa; /* Signature parchment white */
             --card-bg:         #ffffff;
-            
+
             /*-- Typography declarations --*/
             --heading-font:    'Libre Baskerville', serif;
             --body-font:       'Montserrat', sans-serif;
@@ -62,7 +64,7 @@
             font-family: var(--heading-font);
             font-size: var(--title-size);
             color: var(--header-color);
-            font-weight: 300;
+            font-weight: 400;
             margin: 0 0 12px 0;
             letter-spacing: -0.01em;
         }
@@ -71,7 +73,7 @@
             color: var(--aside-color);
             margin: 0;
             font-size: 1.05rem;
-            font-weight: 300;
+            font-weight: 400;
         }
 
         /* Main Site Return Button */
@@ -91,7 +93,8 @@
             margin-top: 8px;
         }
 
-        .btn-main-site:hover {
+        .btn-main-site:hover,
+        .btn-main-site:focus-visible {
             background-color: var(--header-color);
             color: #ffffff;
             text-decoration: none;
@@ -107,10 +110,29 @@
             font-family: var(--heading-font);
             font-size: 1.5rem;
             color: var(--header-color);
-            margin-bottom: 24px;
+            margin-bottom: 12px;
             font-weight: 400;
             border-bottom: 1px dashed rgba(97, 30, 101, 0.2);
             padding-bottom: 8px;
+        }
+
+        .section-subtitle {
+            font-family: var(--heading-font);
+            font-style: italic;
+            margin: 0 0 24px 0;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--header-color);
+            background-color: rgba(97, 30, 101, 0.07);
+            padding: 3px 10px;
+            border-radius: 3px;
+            margin-bottom: 10px;
         }
 
         .grid-container {
@@ -133,11 +155,18 @@
             flex-direction: column;
         }
 
-        .grid-item:hover {
+        .grid-item:hover,
+        .grid-item:focus-visible {
             border-left-color: var(--hover-color);
             background: #fafafa;
             transform: translateX(4px);
             box-shadow: 0 4px 12px rgba(97, 30, 101, 0.06);
+        }
+
+        .grid-item:focus-visible,
+        .btn-main-site:focus-visible {
+            outline: 2px solid var(--hover-color);
+            outline-offset: 3px;
         }
 
         .grid-item h3 {
@@ -160,12 +189,29 @@
             line-height: 1.5;
         }
 
+        .grid-item .note {
+            margin-top: 10px;
+            font-size: 0.85rem;
+            color: var(--aside-color);
+            font-style: italic;
+        }
+
+        /* Featured (current) talk gets a bit more presence */
+        .featured .grid-item {
+            border-left-width: 6px;
+            padding: 32px;
+        }
+
+        .featured .grid-item h3 {
+            font-size: 1.5rem;
+        }
+
         /* Subtle styling variation for Previous resources to lower visual weight */
         .previous-section .grid-item {
             border-left-color: var(--aside-color);
             opacity: 0.9;
         }
-        
+
         .previous-section .grid-item h3 {
             color: #444444;
         }
@@ -174,7 +220,7 @@
             border-left-color: var(--hover-color);
             opacity: 1;
         }
-        
+
         .previous-section .grid-item:hover h3 {
             color: var(--hover-color);
         }
@@ -188,13 +234,39 @@
             color: var(--header-color);
         }
 
+        .sign-off {
+            max-width: 900px;
+            margin: 70px auto 0 auto;
+            padding-top: 24px;
+            border-top: 1px solid rgba(97, 30, 101, 0.15);
+            text-align: center;
+            font-family: var(--heading-font);
+            font-size: 1.15rem;
+            color: var(--header-color);
+        }
+
+        .sign-off small {
+            display: block;
+            margin-top: 8px;
+            font-family: var(--body-font);
+            font-size: 0.8rem;
+            color: var(--aside-color);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .grid-item, .btn-main-site { transition: none; }
+            .grid-item:hover, .grid-item:focus-visible { transform: none; }
+        }
+
         /* Mobile responsiveness adjustments */
         @media (max-width: 600px) {
+            body { padding: 40px 16px; }
             .header-wrap {
                 flex-direction: column;
                 align-items: flex-start;
                 gap: 16px;
             }
+            .header h1 { font-size: 34px; }
             .btn-main-site {
                 margin-top: 0;
             }
@@ -203,34 +275,50 @@
 </head>
 <body>
 
-    <div class="header-wrap">
+    <header class="header-wrap">
         <div class="header-text">
             <div class="header">
                 <h1>Liza's links</h1>
-                <p></p>
+                <p>Slides and resources from my talks.</p>
             </div>
         </div>
-        <a href="http://lizabolton.nz/" class="btn-main-site">← Main Website</a>
-    </div>
+        <a href="https://lizabolton.nz/" class="btn-main-site">← Main website</a>
+    </header>
 
-    <!-- CURRENT SECTION -->
-    <div class="section-container">
-        <h2 class="section-title">Te whare Pūtaiao | The Faculty of Science Teaching and Learning Celebration, 2026 </h2>
-        <p>In their own words: Experiences of English Language (Multilingual) Learners in Statistics</p>
-        <div class="grid-container">
-            <a href="https://link.lizabolton.nz/2026-11-17_fostl.html" target="_blank" rel="noopener" class="grid-item">
-                <h3>Slides</h3>
-            </a>
- 
-            
-           <!-- 
-           <a href="http://lizabolton.nz/" target="_blank" rel="noopener" class="grid-item">
-                <h3>Pedagogical Research</h3>
-                <p>Worksheets, curriculum design patterns, and systemic automated feedback collation notes.</p>
-            </a>
-            -->
-        </div>
-    </div>
+    <main>
+        <!-- CURRENT SECTION: NZSA 2026 -->
+        <section class="section-container featured" aria-labelledby="nzsa-2026">
+            <span class="eyebrow">Latest talk</span>
+            <h2 class="section-title" id="nzsa-2026">NZSA Conference, Tāmaki Makaurau, December 2026</h2>
+            <p class="section-subtitle">In their own words: Experiences of Multilingual Learners in Statistics</p>
+            <div class="grid-container">
+                <a href="https://lizabolton.github.io/2026-12-14_NZSA/" target="_blank" rel="noopener" class="grid-item">
+                    <h3>Slides</h3>
+                    <p>Slides from my NZSA 2026 talk.</p>
+                </a>
+            </div>
+        </section>
+
+        <!-- PREVIOUS TALKS -->
+        <section class="section-container previous-section" aria-labelledby="previous">
+            <h2 class="section-title" id="previous">Previous talks</h2>
+            <div class="grid-container">
+                <a href="https://link.lizabolton.nz/2026-11-17_fostl.html#/title-slide" target="_blank" rel="noopener" class="grid-item">
+                    <h3>Faculty of Science Teaching and Learning Celebration</h3>
+                    <p>Te Whare Pūtaiao | Faculty of Science, November 2026. <em>In their own words: Experiences of English Language (Multilingual) Learners in Statistics.</em></p>
+                </a>
+                <a href="https://lizabolton.github.io/2026-07-16_ICOTS/" target="_blank" rel="noopener" class="grid-item">
+                    <h3>ICOTS 12</h3>
+                    <p>Brisbane, July 2026. <em>Talk Data to Me? Supporting English Language Learners in Statistics and Data Science.</em></p>
+                    <p class="note">These slides were sized for the conference screen and haven't been adapted for other devices yet, so they look oddly spaced on most screens.</p>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="sign-off">
+        Meri Kirihimete, ngā mihi o te tau hou! 🎄☀️🎆
+    </footer>
 
 </body>
 </html>
